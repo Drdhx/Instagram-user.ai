@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Her Chatbot — User Guide</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box
+    }
+
+    body {
+      background: #0a0a0a;
+      color: #e0e0e0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      padding: 40px 20px;
+      min-height: 100vh
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto
+    }
+
+    .hero {
+      text-align: center;
+      padding: 60px 0 50px
+    }
+
+    .hero h1 {
+      font-size: 32px;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 10px
+    }
+
+    .hero p {
+      font-size: 15px;
+      color: #888;
+      max-width: 440px;
+      margin: 0 auto;
+      line-height: 1.7
+    }
+
+    .section-title {
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #555;
+      margin-bottom: 24px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #1e1e1e
+    }
+
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 60px;
+      margin-bottom: 80px
+    }
+
+    .step {
+      display: flex;
+      gap: 40px;
+      align-items: flex-start
+    }
+
+    .step.rev {
+      flex-direction: row-reverse
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 14px
+    }
+
+    .step-info {
+      flex: 1;
+      padding-top: 8px
+    }
+
+    .step-info h2 {
+      font-size: 20px;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 10px
+    }
+
+    .step-info p {
+      font-size: 14px;
+      color: #888;
+      line-height: 1.7;
+      margin-bottom: 12px
+    }
+
+    .tip {
+      background: #0d1a0d;
+      border: 1px solid #1a3a1a;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 13px;
+      color: #4caf50;
+      margin-top: 8px
+    }
+
+    .sc {
+      flex-shrink: 0;
+      border: 1px solid #2a2a2a;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #111;
+      width: 280px
+    }
+
+    .sc.wide {
+      width: 340px
+    }
+
+    .sb {
+      background: #0a0a0a;
+      padding: 14px;
+      border-right: 1px solid #1e1e1e
+    }
+
+    .lbl {
+      font-size: 9px;
+      color: #555;
+      text-transform: uppercase;
+      letter-spacing: .8px;
+      margin-bottom: 4px
+    }
+
+    .inp {
+      background: #1a1a1a;
+      border: 1px solid #2e2e2e;
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 10px;
+      color: #888;
+      margin-bottom: 8px;
+      width: 100%
+    }
+
+    .inp.on {
+      color: #ccc;
+      border-color: #3e3e3e
+    }
+
+    .ok {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #0a1f0a;
+      border: 1px solid #1a4a1a;
+      color: #4caf50;
+      font-size: 10px;
+      padding: 3px 8px;
+      border-radius: 8px;
+      margin-bottom: 8px
+    }
+
+    .btn {
+      background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045);
+      color: #fff;
+      border: none;
+      border-radius: 16px;
+      padding: 7px 0;
+      font-size: 11px;
+      font-weight: 600;
+      width: 100%;
+      text-align: center;
+      cursor: pointer
+    }
+
+    .btn.dim {
+      opacity: .3
+    }
+
+    .ca {
+      background: #000;
+      padding: 12px
+    }
+
+    .ch {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #1e1e1e;
+      margin-bottom: 10px
+    }
+
+    .av {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      color: #fff;
+      font-weight: 700;
+      flex-shrink: 0
+    }
+
+    .av.u {
+      background: #2a2a2a
+    }
+
+    .av.sm {
+      width: 18px;
+      height: 18px;
+      font-size: 8px
+    }
+
+    .cn {
+      font-size: 12px;
+      font-weight: 600;
+      color: #fff
+    }
+
+    .cs {
+      font-size: 10px;
+      color: #4caf50
+    }
+
+    .mr {
+      display: flex;
+      align-items: flex-end;
+      gap: 5px;
+      margin-bottom: 6px
+    }
+
+    .mr.r {
+      flex-direction: row-reverse
+    }
+
+    .bb {
+      padding: 7px 11px;
+      border-radius: 14px;
+      font-size: 11px;
+      line-height: 1.45;
+      max-width: 80%
+    }
+
+    .bb.h {
+      background: #232323;
+      color: #ddd;
+      border-bottom-left-radius: 3px
+    }
+
+    .bb.m {
+      background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045);
+      color: #fff;
+      border-bottom-right-radius: 3px
+    }
+
+    .td {
+      display: flex;
+      gap: 3px;
+      background: #232323;
+      padding: 7px 11px;
+      border-radius: 14px;
+      border-bottom-left-radius: 3px
+    }
+
+    .td span {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #888;
+      animation: b 1.2s infinite
+    }
+
+    .td span:nth-child(2) {
+      animation-delay: .2s
+    }
+
+    .td span:nth-child(3) {
+      animation-delay: .4s
+    }
+
+    @keyframes b {
+
+      0%,
+      60%,
+      100% {
+        opacity: .4;
+        transform: translateY(0)
+      }
+
+      30% {
+        opacity: 1;
+        transform: translateY(-3px)
+      }
+    }
+
+    .ib {
+      display: flex;
+      gap: 6px;
+      margin-top: 10px;
+      border-top: 1px solid #1e1e1e;
+      padding-top: 10px
+    }
+
+    .ibf {
+      flex: 1;
+      background: #1a1a1a;
+      border: 1px solid #2e2e2e;
+      border-radius: 14px;
+      padding: 6px 10px;
+      font-size: 10px;
+      color: #555
+    }
+
+    .ibs {
+      background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045);
+      border: none;
+      border-radius: 50%;
+      width: 26px;
+      height: 26px;
+      color: #fff;
+      font-size: 11px;
+      flex-shrink: 0;
+      cursor: pointer
+    }
+
+    .chip {
+      display: inline-block;
+      background: #1a1a1a;
+      border: 1px solid #2e2e2e;
+      color: #999;
+      font-size: 9px;
+      padding: 2px 8px;
+      border-radius: 8px;
+      margin: 2px 2px 2px 0
+    }
+
+    .pc {
+      background: #0a0a0a;
+      border: 1px solid #222;
+      border-radius: 8px;
+      padding: 10px
+    }
+
+    .pct {
+      font-size: 10px;
+      color: #777;
+      margin-bottom: 6px
+    }
+
+    .fp {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #111;
+      border: 1px solid #2a2a2a;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 12px;
+      color: #888;
+      margin: 3px
+    }
+
+    .ua {
+      background: #111;
+      border: 1px dashed #2a2a2a;
+      border-radius: 6px;
+      padding: 10px;
+      text-align: center;
+      margin-bottom: 6px;
+      font-size: 9px;
+      color: #555
+    }
+
+    .divider {
+      border: none;
+      border-top: 1px solid #1e1e1e;
+      margin: 60px 0
+    }
+
+    .flow {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 20px 0
+    }
+
+    .fn {
+      background: #111;
+      border: 1px solid #2a2a2a;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 13px;
+      color: #ccc
+    }
+
+    .fa {
+      color: #555;
+      font-size: 16px
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 24px
+    }
+
+    .card {
+      background: #111;
+      border: 1px solid #2a2a2a;
+      border-radius: 12px;
+      padding: 20px
+    }
+
+    .card-icon {
+      font-size: 24px;
+      margin-bottom: 10px
+    }
+
+    .card h3 {
+      font-size: 13px;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 6px
+    }
+
+    .card p {
+      font-size: 12px;
+      color: #777;
+      line-height: 1.6
+    }
+
+    .rf {
+      display: flex
+    }
+
+    .footer {
+      text-align: center;
+      padding: 40px 0;
+      color: #555;
+      font-size: 13px
+    }
+
+    code {
+      background: #1a1a1a;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-size: 12px;
+      color: #aaa
+    }
+
+    @media(max-width:640px) {
+
+      .step,
+      .step.rev {
+        flex-direction: column
+      }
+
+      .cards {
+        grid-template-columns: 1fr
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+
+    <div class="hero">
+      <div style="font-size:64px;margin-bottom:20px">💬</div>
+      <h1>instagram user.ai</h1>
+      <p>Upload her chat screenshots. The AI learns her texting style and replies exactly like her.</p>
+    </div>
+
+    <div class="section-title">How to use — step by step</div>
+
+    <div class="steps">
+
+      <!-- STEP 1 -->
+      <div class="step">
+        <div class="step-info">
+          <div class="step-num">1</div>
+          <h2>Enter your API key</h2>
+          <p>Run <code>streamlit run app.py</code> and paste your API key in the sidebar. The app auto-detects the
+            provider from the key prefix — no extra config needed.</p>
+          <div class="tip">✓ &nbsp;Supports Gemini (AIza...) · Grok (xai-...) · OpenAI (sk-...) · Anthropic (sk-ant-...)
+          </div>
+        </div>
+        <div class="sc">
+          <div class="sb">
+            <div class="lbl">API Key</div>
+            <div class="inp on">AIzaSy••••••••••••••••••</div>
+            <div class="ok">✓ &nbsp;Detected: GEMINI</div>
+            <div style="height:6px"></div>
+            <div class="lbl">Upload Chat</div>
+            <div class="inp">Drop screenshots or .txt…</div>
+            <div class="btn dim">✨ Build Persona</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="step rev">
+        <div class="step-info">
+          <div class="step-num">2</div>
+          <h2>Upload her chat files</h2>
+          <p>Drop JPG/PNG screenshots from WhatsApp or Instagram, or export the chat as .txt/.json. Upload multiple
+            files for a richer style model. Give the persona her nickname.</p>
+          <div style="margin-top:10px">
+            <span class="fp">🖼️ screenshot_nov.jpg</span>
+            <span class="fp">🖼️ screenshot_dec.png</span>
+            <span class="fp">📄 WhatsApp Chat.txt</span>
+          </div>
+          <div class="tip" style="margin-top:12px">The more messages you upload, the more accurate the persona.</div>
+        </div>
+        <div class="sc">
+          <div class="sb">
+            <div class="lbl">API Key</div>
+            <div class="inp on">AIzaSy••••••••••••••••••</div>
+            <div class="ok">✓ &nbsp;Detected: GEMINI</div>
+            <div style="height:6px"></div>
+            <div class="lbl">Upload Chat</div>
+            <div class="ua">📁 3 files uploaded</div>
+            <div class="lbl">Persona Name</div>
+            <div class="inp on">venesa</div>
+            <div class="btn">✨ Build Persona</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 3 -->
+      <div class="step">
+        <div class="step-info">
+          <div class="step-num">3</div>
+          <h2>Persona is analysed and built</h2>
+          <p>Click Build Persona. The AI reads her messages and extracts tone, emojis, vocabulary, reply length, and
+            language style. You see the detected traits as tags before your first message.</p>
+        </div>
+        <div class="sc wide">
+          <div class="rf">
+            <div class="sb" style="width:100px;flex-shrink:0">
+              <div class="inp on" style="font-size:9px">AIzaSy••••••</div>
+              <div class="ok" style="font-size:9px">✓ GEMINI</div>
+              <div style="height:4px"></div>
+              <div class="btn" style="font-size:9px;padding:5px 0">Rebuild</div>
+            </div>
+            <div class="ca" style="flex:1">
+              <div class="ch">
+                <div class="av">P</div>
+                <div>
+                  <div class="cn">venesa</div>
+                  <div class="cs">● Active now</div>
+                </div>
+              </div>
+              <div class="pc">
+                <div class="pct">✨ venesa — detected style</div>
+                <span class="chip">😭</span>
+                <span class="chip">❤️</span>
+                <span class="chip">da</span>
+                <span class="chip">machi</span>
+                <span class="chip">playful</span>
+                <span class="chip">tanglish</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 4 -->
+      <div class="step rev">
+        <div class="step-info">
+          <div class="step-num">4</div>
+          <h2>Chat — she replies in her exact style</h2>
+          <p>Type your message and send. A typing indicator appears, then she replies in her tone, emojis, and language.
+            Every 5 messages, the bot quietly saves facts about you to long-term memory.</p>
+          <div class="tip">Memory: bot remembers your name, birthday, preferences — across sessions.</div>
+        </div>
+        <div class="sc wide">
+          <div class="ca">
+            <div class="ch">
+              <div class="av">P</div>
+              <div>
+                <div class="cn">venesa</div>
+                <div class="cs">● Active now</div>
+              </div>
+            </div>
+            <div class="mr r">
+              <div class="av sm u">U</div>
+              <div class="bb m">hey what are you doing now</div>
+            </div>
+            <div class="mr">
+              <div class="av sm">P</div>
+              <div class="bb h">nothing da just scrolling insta 😭 so boring</div>
+            </div>
+            <div class="mr r">
+              <div class="av sm u">U</div>
+              <div class="bb m">miss you la</div>
+            </div>
+            <div class="mr">
+              <div class="av sm">P</div>
+              <div class="bb h">aiyo stop it da 🙈❤️</div>
+            </div>
+            <div class="mr r">
+              <div class="av sm u">U</div>
+              <div class="bb m">come online na pls</div>
+            </div>
+            <div class="mr">
+              <div class="av sm">P</div>
+              <div class="td"><span></span><span></span><span></span></div>
+            </div>
+            <div class="ib">
+              <div class="ibf">Message venesa...</div>
+              <button class="ibs">➤</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <hr class="divider">
+
+    <div class="section-title">Under the hood</div>
+    <div class="flow">
+      <div class="fn">🖼️ Screenshots / .txt</div>
+      <div class="fa">→</div>
+      <div class="fn">🔍 OCR extracts text</div>
+      <div class="fa">→</div>
+      <div class="fn">🧠 LLM builds persona</div>
+      <div class="fa">→</div>
+      <div class="fn">💬 System prompt injection</div>
+      <div class="fa">→</div>
+      <div class="fn">✅ Replies like her</div>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <div class="card-icon">🔑</div>
+        <h3>API key never saved</h3>
+        <p>Your key lives only in the browser session. Close the tab and it's gone. Never written to disk or sent
+          anywhere extra.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">💾</div>
+        <h3>Personas saved locally</h3>
+        <p>Stored as JSON in <code>data/personas/</code> on your machine. Reload any saved persona from the sidebar
+          anytime.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🧠</div>
+        <h3>Long-term memory</h3>
+        <p>Extracts facts about you every 5 messages and stores them locally. Bot remembers across different sessions.
+        </p>
+      </div>
+    </div>
+
+    <div class="footer">
+      Built with Streamlit &nbsp;·&nbsp; Supports Gemini · Grok · OpenAI · Anthropic
+    </div>
+
+  </div>
+</body>
+
+</html>
